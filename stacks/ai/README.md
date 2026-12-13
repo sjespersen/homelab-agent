@@ -85,8 +85,9 @@ Switching stops the running service and starts the other one; models already dow
 in under a minute (SwarmUI to Strata, measured: 44 s). Before the start the switcher drops the
 stopped service's model files from the page cache: the kernel would free that cache by itself,
 but Strata's 47 GB of huge pages waited ~80 s for it after SwarmUI. Strata's load is then bound
-by the drive (~1.7 GB/s on this box's QLC NVMe: ~30 s of the 44). The choice is
-saved on the server (`data/switcher/active`): it survives reboots and deploys. `AI_MODEL` in the
+by the drive (~1.7 GB/s on this box's QLC NVMe: ~30 s of the 44). What runs is
+saved on the server (`data/switcher/active`), and a deploy starts exactly that again: something
+stopped since (Stop, the idle stop) stays off. `AI_MODEL` in the
 config is only what a new box starts with. With several servers, put the AI box's config
 first: `CONFIG=config.ai.env ./ai-model.sh strata`.
 
