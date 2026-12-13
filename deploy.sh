@@ -35,6 +35,15 @@ rsync -a --delete --exclude .git --exclude __pycache__ --exclude mac --exclude '
 rsync -a "$config" "$host:homelab-agent/config.env"
 ssh "$host" "PULL=$pull bash ~/homelab-agent/install.sh"
 
+# Firewall ports, host setup and the like come from bootstrap.sh, which only ./setup.sh runs.
+# A new site or module port opens on the LAN only after that (over Tailscale it works anyway).
+if ! ssh "$host" 'source ~/homelab-agent/lib.sh; repo=~/homelab-agent
+    [[ $(bootstrap_fingerprint) == $(cat /var/lib/homelab-agent/bootstrap-fingerprint 2>/dev/null) ]]'; then
+  echo
+  echo "!! bootstrap.sh is out of date on the server (firewall ports, host setup)."
+  echo "   New ports stay closed on the LAN until you run:  ./setup.sh"
+fi
+
 if [[ $pull == always ]] && ! git diff --quiet -- stacks; then
   echo
   echo "Running the new versions. If they work, keep them:  git commit -am 'Update images'"
