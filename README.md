@@ -107,6 +107,8 @@ containers and closes its ports; its data stays in `/opt/stacks/<module>` (and i
 Without Pi-hole nobody hands out the `*.home.arpa` names, so Caddy serves each service on its
 own port instead: Hermes `:8001`, n8n `:8002`, Uptime Kuma `:8003`, Beszel `:8004`, Local AI
 `:8005`, SwarmUI `:8006`, web chat `:8007`, all linked from `http://<name>.local`.
+More links for that page (say, a panel behind the Local AI switcher): `EXTRA_LINKS` in
+`config.env`, each `"Title|description|url"`.
 
 A module is a folder in `stacks/`:
 

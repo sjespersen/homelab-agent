@@ -62,6 +62,14 @@ for m in "${modules[@]}"; do
   done < <(module_sites "$m")
 done
 
+# Your own links (EXTRA_LINKS in config.env: "Title|description|url"), e.g. a page of a service
+# that has no site of its own. {{.Host}} in the url: the address the page was opened at.
+for e in ${EXTRA_LINKS[@]+"${EXTRA_LINKS[@]}"}; do
+  IFS='|' read -r title desc url <<<"$e"
+  links+="  <a href=\"$url\">$title <span>— $desc</span></a>"$'\n'
+  links_json+="${links_json:+,}"$'\n'"  {\"module\": \"extra\", \"site\": \"\", \"title\": $(json_str "$title"), \"description\": $(json_str "$desc"), \"url\": $(json_str "$url")}"
+done
+
 # Pi-hole answers these names with the server's LAN or Tailscale address; dnsmasq's
 # localise-queries picks the one matching the interface the query came in on.
 PIHOLE_HOSTS="$LAN_IP $names"

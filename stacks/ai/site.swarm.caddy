@@ -8,6 +8,10 @@ handle {
 	}
 	reverse_proxy 127.0.0.1:7801
 }
+# SwarmUI not running: the switcher's start page starts it (where it stops nothing, else it asks)
+# and reloads this address once SwarmUI answers.
 handle_errors 502 {
-	respond "SwarmUI isn't running. Switch to it on the Local AI page (one port down)." 502
+	method GET
+	rewrite * /_ai/open/swarm
+	reverse_proxy 127.0.0.1:8079
 }
