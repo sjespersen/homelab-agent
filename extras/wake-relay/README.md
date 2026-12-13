@@ -43,8 +43,9 @@ After the router resets its Wi-Fi, the Pi sometimes doesn't reconnect, and then 
   Wi-Fi drop off.
 - `aiwake-watchdog.sh` (via `aiwake-watchdog.timer`, every minute) pings the router over `wlan0`.
   If the router doesn't answer 3 times in a row, NetworkManager reconnects. If that doesn't
-  help, the radio is switched off and on, and after 5 more failures the Pi reboots (at most
-  every 30 minutes).
+  help, the radio is switched off and on every 5 minutes. The Pi reboots only after 30 minutes
+  without the router, and at most once every 6 hours: a Zero 2 W can hang in a soft reboot and
+  then stays offline until its power is pulled.
 - `aiwake-hw-watchdog.conf` makes systemd use the hardware watchdog, so a hung Pi restarts
   itself.
 - `aiwake-journal.conf` keeps the log across reboots (at most 30 MB), so a drop-out can be
